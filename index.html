@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Conferidor da Virada 2026</title>
+<meta name="claude:search" content="Conferidor de 13 jogos de 8 dezenas para a Mega da Virada 2026, concurso 3100. A pessoa toca nas dezenas sorteadas em um volante de 1 a 60 e vê os acertos de cada jogo, o que ainda pode ganhar e a chance exata de quadra, quina e sena a cada bola. Volante verde com bolas amarelas; tem modo de simulação.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a14);--ink:light-dark(#10231b,#eaf5ef);--dim:light-dark(#4d6258,#a3b9ae);--line:light-dark(#d5e0da,#274036);--soft:light-dark(#e6f3ec,#17302a);--band:light-dark(#0a6847,#07432f);--y:#ffd43b;--link:light-dark(#0a6847,#6fd6a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+header,main,footer{padding:24px max(16px,calc((100vw - 1180px)/2))}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 4px;font-weight:800}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}
+p{margin:0}
+#say{font-size:19px;font-weight:600;min-height:3em;margin-top:14px;max-width:62ch}
+#sim{background:var(--y);color:#10231b;font-weight:600;padding:8px 12px;border-radius:8px;margin-top:14px}
+[hidden]{display:none!important}
+#slots{display:flex;gap:clamp(6px,2vw,14px);margin:18px 0 14px}
+#slots b{flex:0 1 72px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(20px,5vw,32px);font-weight:800;border:2px dashed #ffffff80;color:#ffffffb0}
+#slots b.on{background:var(--y);color:#10231b;border:0;box-shadow:inset -4px -6px 0 #d9a90055}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff90;background:none;font-weight:600}
+.acts button:disabled{opacity:.45;cursor:default}
+#tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;border-top:1px solid #ffffff50;padding-top:16px}
+#tiers strong{display:block;font-size:clamp(18px,3.6vw,30px);line-height:1.15;font-weight:800}
+#tiers small{display:block;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:36px;align-items:start}
+.dim{color:var(--dim);font-size:15px}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:12px 0}
+#board button{height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-weight:600}
+#board button.on{background:var(--y);color:#10231b;border-color:var(--y);font-weight:800}
+#board button.win{border:3px solid #ff8a3d}
+#games{list-style:none;margin:10px 0 0;padding:0}
+#games li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+#games li.out{opacity:.62}
+#games li.got{background:var(--y);color:#10231b;padding-inline:12px;border-radius:10px;border-color:transparent;margin-bottom:8px}
+#games .n{display:flex;gap:5px;grid-column:1/-1}
+#games i{font-style:normal;flex:0 1 38px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:15px;font-weight:600}
+#games i.on{background:var(--y);color:#10231b;border-color:var(--y);font-weight:800}
+#games .got i{border-color:#10231b55}#games .got i.on{background:#0a6847;color:#fff;border-color:#0a6847}
+#games .h{font-weight:800;text-align:right}
+#games .s{grid-column:1/-1;font-size:15px}
+#prize{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+#prize label{display:grid;grid-template-columns:5em 1fr;align-items:center;margin-top:8px;font-weight:600}
+#prize input{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;width:100%}
+#total{margin-top:12px;font-weight:600}
+footer{background:var(--soft);font-size:15px}footer p{max-width:75ch}footer p+p{margin-top:8px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:6px}main>div{display:contents}main>section{order:1;margin-top:20px}#prize{order:2}}
+</style></head><body>
+<header>
+<h1>Conferidor da Virada 2026</h1>
+<p>Concurso 3100, sorteio em 01/01/2027 às 11h (Brasília). 13 jogos de 8 dezenas.</p>
+<p id="sim" hidden>Simulação: dezenas ao acaso, não é o resultado do sorteio.</p>
+<div id="slots" aria-label="Dezenas sorteadas"></div>
+<div class="acts"><button id="undo">Desfazer última</button><button id="clear">Limpar</button><button id="play">Simular um sorteio</button></div>
+<p id="say" aria-live="polite"></p>
+<div id="tiers"></div>
+</header>
+<main>
+<div>
+<h2>Toque na dezena sorteada</h2>
+<p class="dim" id="hint"></p>
+<div id="board"></div>
+<section id="prize">
+<h2>Quanto deu em dinheiro</h2>
+<p class="dim">Depois do sorteio, preencha o valor pago por aposta ganhadora, divulgado pela Caixa.</p>
+<label for="v4">Quadra<input id="v4" inputmode="decimal" placeholder="R$"></label>
+<label for="v5">Quina<input id="v5" inputmode="decimal" placeholder="R$"></label>
+<label for="v6">Sena<input id="v6" inputmode="decimal" placeholder="R$"></label>
+<p id="total" aria-live="polite"></p>
+</section>
+</div>
+<section><h2>Seus 13 jogos</h2><p class="dim">Os jogos com mais acertos sobem para o topo.</p><ul id="games"></ul></section>
+</main>
+<footer><p>As chances são exatas e consideram as bolas que ainda faltam, com todas as dezenas restantes igualmente prováveis. Quadra, quina e sena no topo valem para o conjunto dos 13 jogos e significam "esse prêmio ou maior".</p>
+<p>Em um jogo de 8 dezenas, 4 acertos valem 6 quadras; 5 acertos valem 3 quinas e 15 quadras; 6 acertos valem 1 sena, 12 quinas e 15 quadras. A conferência que vale é a da Caixa, com o comprovante em mãos.</p></footer>
+<script>
+{
+// Resultado oficial: preencher com as 6 dezenas depois do sorteio, na ordem em que saíram.
+const OFICIAL=[];
+const COST=2184;
+const G=[['Virada 1',[3,4,17,32,34,36,41,51]],['Virada 2',[11,20,24,33,38,42,56,58]],['Virada 3',[2,5,10,29,35,37,46,53]],['Mega-Sena 1',[5,6,10,27,32,42,44,56]],['Mega-Sena 2',[11,16,30,34,35,37,38,54]],['Mega-Sena 3',[4,17,23,28,33,43,46,53]],['Improváveis',[7,8,26,28,39,44,54,60]],['Azarões',[3,12,15,21,22,31,48,55]],['Misto 1',[6,20,29,30,33,34,46,51]],['Misto 2',[5,20,23,27,35,41,43,51]],['Misto 3',[2,6,16,17,36,42,43,54]],['Misto 4',[16,23,24,29,32,41,44,58]],['Misto 5',[3,27,28,30,36,53,56,58]]];
+const PAY={4:[6,0,0],5:[15,3,0],6:[15,12,1]};// quadras, quinas, senas por jogo de 8
+const NOME={4:'quadra',5:'quina',6:'sena'};
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+// chance de um jogo com h acertos chegar a pelo menos t, com r bolas por sair
+const one=(h,r,t)=>{let s=0;for(let x=Math.max(0,t-h);x<=r;x++)s+=C(8-h,x)*C(46+r+h,r-x);return s/C(54+r,r)};
+// Acertos dos 13 jogos em campos de 3 bits: o bit 2 acende com 4 ou mais
+const A=new Int32Array(61),B=new Int32Array(61);
+G.forEach(([,g],j)=>g.forEach(n=>{j<7?A[n]+=1<<3*j:B[n]+=1<<3*(j-7)}));
+const M=0b100100100100100100100;
+// ao menos uma quadra: contagem de todas as combinações que ainda podem sair
+function any4(d){
+  if(!d.length)return 1238590/50063860;
+  const f=[];for(let n=1;n<61;n++)if(!d.includes(n))f.push(n);
+  const a=f.map(n=>A[n]),b=f.map(n=>B[n]),N=f.length,r=6-d.length;
+  let a0=0,b0=0,c=0;d.forEach(n=>{a0+=A[n];b0+=B[n]});
+  if(!r)return (a0|b0)&M?1:0;
+  const go=(i,k,x,y)=>{if(k==1){for(;i<N;i++)if((x+a[i]|y+b[i])&M)c++}else for(;i<=N-k;i++)go(i+1,k-1,x+a[i],y+b[i])};
+  go(0,r,a0,b0);return c/C(N,r)}
+const hits=(g,d)=>g.filter(n=>d.includes(n)).length;
+// Dois jogos nunca fazem quina juntos (têm no máximo 2 dezenas em comum), então as chances se somam
+const sum=(d,t)=>Math.min(1,G.reduce((s,[,g])=>s+one(hits(g,d),6-d.length,t),0));
+const tiers=d=>[any4(d),sum(d,5),sum(d,6)];
+const odds=p=>p<=0?'Não dá mais':p>=1-1e-12?'Garantida':p>=.1?(100*p).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'1 em '+(p>.02?(1/p).toLocaleString('pt-BR',{maximumFractionDigits:1}):Math.round(1/p).toLocaleString('pt-BR'));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+const plural=(n,w)=>n+' '+w+(n>1?'s':'');
+const wonOf=d=>G.reduce((s,[,g])=>{const p=PAY[hits(g,d)];return p?s.map((x,i)=>x+p[i]):s},[0,0,0]);
+const prizes=w=>list([[w[2],'sena'],[w[1],'quina'],[w[0],'quadra']].filter(x=>x[0]).map(x=>plural(...x)));
+const KEY='virada2026';
+let real=[],sim=null,timer=0;
+const money=s=>{s=s.replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)||0};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const state=()=>({real,v:[4,5,6].map(i=>$('v'+i).value)});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
+$('board').innerHTML=Array.from({length:60},(_,i)=>`<button id="n${i+1}">${pad(i+1)}</button>`).join('');
+const base=tiers([]);
+function draw(){
+  const d=sim||real,r=6-d.length,t=tiers(d),w=wonOf(d);
+  $('sim').hidden=!sim;
+  $('slots').innerHTML=Array.from({length:6},(_,i)=>`<b class="${d[i]?'on':''}">${d[i]?pad(d[i]):i+1}</b>`).join('');
+  $('undo').disabled=!d.length||!!timer;$('clear').disabled=!d.length&&!sim;$('clear').textContent=sim?'Sair da simulação':'Limpar';$('play').disabled=!!timer;
+  const wins=r==1?Array.from({length:60},(_,i)=>i+1).filter(n=>!d.includes(n)&&G.some(([,g])=>g.includes(n)&&hits(g,d)>=3)):[];
+  for(let n=1;n<61;n++){const b=$('n'+n),on=d.includes(n);b.className=on?'on':wins.includes(n)?'win':'';b.setAttribute('aria-pressed',on);b.disabled=!!sim||(!on&&!r)}
+  $('hint').textContent=wins.length?`Com contorno laranja: ${wins.length} dezenas que dão prêmio, ou prêmio maior, na última bola.`:'Errou? Toque de novo na dezena para tirar.';
+  const top=Math.max(...G.map(([,g])=>hits(g,d))),best=G.map(([,g],i)=>[i+1,hits(g,d)]).filter(x=>x[1]==top).map(x=>x[0]);
+  const jog=best.length>1?`jogos ${list(best)}`:`jogo ${best[0]}`;
+  const falta=r>1?`Faltam ${r} bolas.`:'Falta 1 bola.';
+  const got=G.map(([,g],i)=>[i+1,hits(g,d)]).filter(x=>x[1]>=4).map(x=>x[0]);
+  const gj=got.length>1?`nos jogos ${list(got)}`:`no jogo ${got[0]}`;
+  $('say').textContent=!d.length?'Nenhuma bola saiu ainda. Estas são as chances antes do sorteio:'
+   :!r?(got.length?`Ganhou! ${prizes(w)}, ${gj}.`:`Não deu prêmio. O máximo foi ${plural(top,'acerto')}, ${best.length>1?'nos':'no'} ${jog}.`)
+   :got.length?`Já tem prêmio garantido ${gj}. ${falta}`
+   :t[0]<=0?`Nenhum jogo consegue mais chegar à quadra. ${falta}`
+   :`${falta} ${top?`Mais acertos: ${top}, ${best.length>1?'nos':'no'} ${jog}.`:'Nenhum acerto até agora.'}`;
+  $('tiers').innerHTML=['Quadra','Quina','Sena'].map((x,i)=>`<div>${x}<strong>${!r&&t[i]<=0?'Não saiu':!r?'Ganhou':odds(t[i])}</strong>${d.length?`<small>antes: ${odds(base[i])}</small>`:''}</div>`).join('');
+  $('games').innerHTML=G.map(([nm,g],i)=>({nm,g,i,h:hits(g,d)})).sort((a,b)=>b.h-a.h||a.i-b.i).map(({nm,g,i,h})=>{
+    const m=h+r,out=m<4,p=PAY[h];
+    const s=!r?(p?prizes(p):'Sem prêmio')
+      :out?'Sem chance de prêmio'
+      :h>=4?`${NOME[h][0].toUpperCase()+NOME[h].slice(1)} garantida${h<6&&m>h?`. Chance de ${NOME[h+1]}: ${odds(one(h,r,h+1))}`:''}`
+      :`Falta${4-h>1?'m':''} ${4-h} para a quadra (${odds(one(h,r,4))}). Ainda pode dar ${NOME[Math.min(6,m)]}.`;
+    return `<li class="${p?'got':out?'out':''}"><span><b>Jogo ${i+1}</b> · ${nm}</span><span class="h">${plural(h,'acerto').replace(/^0 acerto$/,'0 acertos')}</span><span class="n">${g.map(n=>`<i class="${d.includes(n)?'on':''}">${pad(n)}</i>`).join('')}</span><span class="s">${s}</span></li>`}).join('');
+  cash(d,w)}
+function cash(d=sim||real,w=wonOf(d)){
+  const v=[4,5,6].map(i=>money($('v'+i).value));
+  $('total').textContent=d.length<6?'O total aparece quando as 6 dezenas estiverem marcadas.'
+   :!w.some(x=>x)?`Total: R$ 0. Custo dos jogos: ${brl(COST)}.`
+   :w.some((x,i)=>x&&!v[i])?`Você tem ${prizes(w)}. Preencha ${w.filter((x,i)=>x&&!v[i]).length>1?'os valores':'o valor'} para ver o total.`
+   :(()=>{const s=w.reduce((a,x,i)=>a+x*v[i],0);return `Total: ${brl(s)}. ${s>=COST?'Saldo':'Prejuízo'} depois do custo de ${brl(COST)}: ${brl(Math.abs(s-COST))}.`})()}
+$('board').onclick=e=>{const b=e.target.closest('button');if(!b||sim)return;const n=+b.id.slice(1);
+  if(real.includes(n))real=real.filter(x=>x!=n);else if(real.length<6)real=[...real,n];save();draw()};
+$('undo').onclick=()=>{if(sim)sim=sim.slice(0,-1);else{real=real.slice(0,-1);save()}draw()};
+$('clear').onclick=()=>{clearTimeout(timer);timer=0;if(sim)sim=null;else{real=[];save()}draw()};
+$('play').onclick=()=>{sim=[];const step=()=>{let n;do n=1+Math.floor(Math.random()*60);while(sim.includes(n));sim=[...sim,n];timer=sim.length<6?setTimeout(step,1300):0;draw()};timer=setTimeout(step,600);draw()};
+for(const i of[4,5,6])$('v'+i).oninput=()=>{save();cash()};
+const start=s=>{if(!s?.real)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(Array.isArray(s?.real))real=[...new Set(s.real)].filter(n=>Number.isInteger(n)&&n>0&&n<61).slice(0,6);
+  if(OFICIAL.length==6)real=OFICIAL;
+  s?.v?.forEach((x,i)=>$('v'+(i+4)).value=x);draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(state);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
